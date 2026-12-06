@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dari CSG ke NP</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Tata bahasa peka-konteks, tata bahasa tanpa batasan, mesin Turing, dan kompleksitas komputasi, dengan simulator interaktif.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="byline">Nama: <b>Andi Muhammad Emir Ali M.</b><br>NIM: <b>D121251015</b></p>
+    <h1>Dari CSG ke NP</h1>
+    <p class="lede">Empat topik berurutan: tata bahasa peka-konteks, tata bahasa tanpa batasan, mesin Turing, dan kompleksitas komputasi. Tiga simulator di dalamnya bisa dijalankan langsung.</p>
+    <div class="strip" aria-hidden="true">
+      <span class="blank">_</span><span class="head">a</span><span>a</span><span>a</span><span>b</span><span>b</span><span>b</span><span>c</span><span>c</span><span>c</span><span class="blank">_</span>
+    </div>
+  </div>
+</header>
+
+<nav class="topnav" aria-label="Daftar topik">
+  <div class="wrap">
+    <ul>
+      <li><a href="#t0">0 · CSG</a></li>
+      <li><a href="#t1">1 · Unrestricted</a></li>
+      <li><a href="#t2">2 · Mesin Turing</a></li>
+      <li><a href="#t3">3 · Kompleksitas</a></li>
+    </ul>
+    <button type="button" class="theme-btn" id="theme-btn">Mode gelap</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ======================= 0. CSG ======================= -->
+<section id="t0">
+  <p class="sec-label">Topik 0</p>
+  <h2>Context Sensitive Grammar</h2>
+  <p class="sec-intro">Tingkat ketiga dalam hierarki Chomsky, tepat di atas tata bahasa bebas-konteks.</p>
+
+  <article class="qa">
+    <h3><span class="qn">0.1</span>Apa itu Context Sensitive Grammar?</h3>
+    <p>Context Sensitive Grammar (CSG), atau tata bahasa peka-konteks, adalah tata bahasa <strong>Tipe-1</strong> dalam klasifikasi Chomsky. Tata bahasa ini ditulis sebagai G = (V, Σ, P, S): V himpunan nonterminal, Σ himpunan terminal, P himpunan aturan produksi, dan S simbol awal.</p>
+    <p>Setiap aturan produksinya berbentuk <code>α → β</code> dengan syarat:</p>
+    <ul>
+      <li>α dan β adalah string dari terminal dan nonterminal, dan α memuat paling sedikit satu nonterminal.</li>
+      <li>|α| ≤ |β|. Panjang string tidak pernah berkurang (sifat <em>non-contracting</em> atau <em>monotonic</em>).</li>
+      <li>Satu pengecualian: <code>S → ε</code> diperbolehkan asalkan S tidak muncul di ruas kanan aturan mana pun.</li>
+    </ul>
+    <p>Bentuk kanoniknya <code>αAβ → αγβ</code>, dengan A nonterminal dan γ tidak kosong. Nonterminal A hanya boleh diganti γ bila di kirinya ada α dan di kanannya ada β. Itulah yang disebut <em>peka konteks</em>. Bahasa yang dihasilkan disebut Context Sensitive Language (CSL).</p>
+    <div class="box">
+      <p class="box-title">Contoh bahasa CSL</p>
+      <p><code>{ aⁿbⁿcⁿ | n ≥ 1 }</code> dan <code>{ ww | w ∈ {a,b}* }</code>. Keduanya menuntut beberapa bagian string saling cocok, sesuatu yang tidak bisa dilakukan tata bahasa bebas-konteks.</p>
+    </div>
+  </article>
+
+  <article class="qa">
+    <h3><span class="qn">0.2</span>Apa bedanya dengan Regular Grammar dan Context Free Grammar?</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Tata bahasa</th><th>Bentuk aturan</th><th>Ciri penggantian</th><th>Mesin pengenal</th><th>Contoh bahasa</th></tr></thead>
+        <tbody>
+          <tr><th>Regular (Tipe 3)</th><td class="mono">A → aB atau A → a</td><td>Ruas kiri satu nonterminal. Ruas kanan satu terminal, boleh diikuti satu nonterminal.</td><td>Finite Automata (DFA/NFA)</td><td class="mono">a*b*, string berakhiran 01</td></tr>
+          <tr><th>Context Free (Tipe 2)</th><td class="mono">A → γ</td><td>Ruas kiri satu nonterminal. Diganti γ apa pun tanpa melihat simbol di sekitarnya.</td><td>Pushdown Automata (PDA)</td><td class="mono">aⁿbⁿ, palindrom, kurung seimbang</td></tr>
+          <tr><th>Context Sensitive (Tipe 1)</th><td class="mono">α → β, |α| ≤ |β|</td><td>Ruas kiri boleh beberapa simbol. Penggantian bergantung pada konteks dan string tidak menyusut.</td><td>Linear Bounded Automata (LBA)</td><td class="mono">aⁿbⁿcⁿ, ww</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li><strong>Regular</strong> tidak punya memori selain state, jadi tidak bisa menghitung. Karena itu aⁿbⁿ di luar jangkauannya.</li>
+      <li><strong>CFG</strong> punya satu stack, cukup untuk mencocokkan dua jumlah (aⁿ dengan bⁿ), tetapi tidak tiga (aⁿbⁿcⁿ). Pembuktiannya memakai pumping lemma untuk bahasa bebas-konteks.</li>
+      <li><strong>CSG</strong> melonggarkan aturan: ruas kiri boleh berisi lebih dari satu simbol, sehingga aturan bisa "melihat" tetangga dan menata ulang simbol.</li>
+    </ul>
+    <div class="nest" role="img" aria-label="Diagram bersarang: bahasa reguler di dalam CFL, di dalam CSL, di dalam decidable, di dalam recursively enumerable, di dalam semua bahasa">
+      <div class="lvl"><div class="lbl"><b>Semua bahasa</b></div>
+        <div class="lvl"><div class="lbl"><b>Recursively enumerable</b><span>Tipe 0 · Mesin Turing</span></div>
+          <div class="lvl"><div class="lbl"><b>Decidable (rekursif)</b><span>Mesin Turing yang selalu berhenti</span></div>
+            <div class="lvl"><div class="lbl"><b>Context sensitive</b><span>Tipe 1 · LBA</span></div>
+              <div class="lvl"><div class="lbl"><b>Context free</b><span>Tipe 2 · PDA</span></div>
+                <div class="lvl"><div class="lbl"><b>Regular</b><span>Tipe 3 · FA</span></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <p class="nest-cap">Setiap lapisan memuat lapisan di dalamnya, dan inklusinya sejati: ada bahasa di setiap lapisan yang tidak ada di lapisan dalamnya.</p>
+  </article>
+
+  <article class="qa">
+    <h3><span class="qn">0.3</span>Bagaimana aturan produksi bekerja?</h3>
+    <p>Penurunan (derivasi, ditulis ⇒) dimulai dari S. Pada setiap langkah, cari substring di string saat ini yang sama dengan ruas kiri sebuah aturan, lalu ganti dengan ruas kanannya. Ulangi sampai tidak ada nonterminal tersisa.</p>
+    <p>Tata bahasa berikut menghasilkan <code>aⁿbⁿcⁿ</code>:</p>
+<pre>S  → aSBC | aBC     (hasilkan n buah a, n buah B, n buah C)
+CB → BC             (urutkan: semua B ke kiri, semua C ke kanan)
+aB → ab             (B pertama berubah jadi b hanya jika di kirinya a)
+bB → bb             (B berikutnya berubah jadi b hanya jika di kirinya b)
+bC → bc             (C pertama berubah jadi c hanya jika di kirinya b)
+cC → cc             (C berikutnya berubah jadi c hanya jika di kirinya c)</pre>
+    <p>Empat aturan terakhir memperlihatkan sifat peka konteks. Nonterminal B atau C tidak berubah sembarangan. Ia hanya berubah menjadi terminal bila simbol di sebelah kirinya sudah tepat, sehingga a, b, c terbentuk berurutan.</p>
+    <p>Karena |α| ≤ |β|, string tidak pernah memendek. Untuk menguji apakah w dihasilkan G, kita cukup menelusuri string yang panjangnya paling banyak |w|. Jumlahnya berhingga, jadi masalah keanggotaan CSL <strong>decidable</strong>.</p>
+
+    <div class="demo">
+      <h4>Simulator penurunan aⁿbⁿcⁿ</h4>
+      <p class="hint">Pilih n. Bagian yang baru diganti diberi sorot, nonterminal berwarna teal. Perhatikan kolom panjang: nilainya tidak pernah turun.</p>
+      <div class="controls">
+        <label class="field" for="csg-n">n (1 sampai 5)
+          <input id="csg-n" class="mono" type="number" min="1" max="5" value="2" inputmode="numeric">
+        </label>
+        <button type="button" class="btn primary" id="csg-go">Turunkan</button>
+      </div>
+      <ol class="derivation" id="csg-out" aria-live="polite"></ol>
+      <p class="result-line" id="csg-sum"></p>
+    </div>
+  </article>
+
+  <article class="qa">
+    <h3><span class="qn">0.4</span>Pengenalan Linear Bounded Automata</h3>
+    <p><strong>Linear Bounded Automata (LBA)</strong> adalah mesin Turing nondeterministik yang pitanya dibatasi: kepala hanya boleh bergerak di sel yang berisi input, ditambah dua penanda ujung (⊢ dan ⊣) yang tidak bisa ditimpa maupun dilewati. Ruang kerjanya linear terhadap panjang input n.</p>
+    <p>Komponennya sama dengan mesin Turing: state, alfabet pita, fungsi transisi δ, state awal, dan state penerima. Bedanya hanya pembatasan pita tadi.</p>
+    <ul>
+      <li><strong>Kesetaraan.</strong> Bahasa yang diterima LBA tepat sama dengan CSL (Kuroda, 1964). Dari CSG ke LBA: LBA menebak penurunan secara mundur, mereduksi w ke S. Karena aturan tidak menyusutkan string, semuanya muat di pita sepanjang |w|. Arah sebaliknya dilakukan dengan menyandikan konfigurasi LBA ke dalam aturan CSG.</li>
+      <li><strong>Selalu berhenti.</strong> Jumlah konfigurasi berbeda berhingga, yaitu |Q| · n · |Γ|ⁿ. Jika LBA berjalan lebih lama dari itu, ia pasti berulang. Maka keanggotaan CSL decidable.</li>
+      <li><strong>Kelas ruang.</strong> CSL = NSPACE(n). Menurut teorema Savitch, CSL ⊆ DSPACE(n²).</li>
+      <li><strong>Masalah terbuka.</strong> "Masalah LBA pertama" bertanya apakah LBA deterministik sama kuat dengan yang nondeterministik. Sampai kini belum terjawab. "Masalah LBA kedua" (apakah CSL tertutup terhadap komplemen) dijawab ya oleh Immerman dan Szelepcsényi pada 1987.</li>
+    </ul>
+  </article>
+</section>
+
+<!-- ======================= 1. UNRESTRICTED ======================= -->
+<section id="t1">
+  <p class="sec-label">Topik 1</p>
+  <h2>Unrestricted Grammar</h2>
+  <p class="sec-intro">Tata bahasa paling bebas, dan paling kuat, dalam hierarki Chomsky.</p>
+
+  <article class="qa">
+    <h3><span class="qn">1.1</span>Apa itu Unrestricted Grammar?</h3>
+    <p>Unrestricted Grammar (disebut juga <em>phrase-structure grammar</em>) adalah tata bahasa <strong>Tipe-0</strong>. Aturan produksinya berbentuk <code>α → β</code> dengan:</p>
+    <ul>
+      <li>α string terminal dan nonterminal yang memuat paling sedikit satu nonterminal,</li>
+      <li>β string terminal dan nonterminal apa pun, termasuk string kosong ε.</li>
+    </ul>
+    <p>Tidak ada batas panjang dan tidak ada syarat konteks. Bahasa yang dihasilkannya adalah tepat <strong>recursively enumerable language</strong> (RE), yaitu bahasa yang dapat diterima sebuah mesin Turing.</p>
+  </article>
+
+  <article class="qa">
+    <h3><span class="qn">1.2</span>Apa bedanya dengan tiga tata bahasa Chomsky lainnya?</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Tipe</th><th>Tata bahasa</th><th>Pembatas aturan α → β</th><th>Mesin pengenal</th><th>Keanggotaan</th></tr></thead>
+        <tbody>
+          <tr><th>3</th><td>Regular</td><td>Linear kanan atau kiri: A → aB, A → a</td><td>Finite Automata</td><td>Decidable</td></tr>
+          <tr><th>2</th><td>Context free</td><td>|α| = 1 dan α nonterminal</td><td>Pushdown Automata</td><td>Decidable</td></tr>
+          <tr><th>1</th><td>Context sensitive</td><td>|α| ≤ |β|</td><td>Linear Bounded Automata</td><td>Decidable</td></tr>
+          <tr><th>0</th><td>Unrestricted</td><td>Tidak ada (α memuat nonterminal)</td><td>Mesin Turing</td><td>Hanya semi-decidable</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Perbedaan terpenting ada pada <strong>aturan yang memendekkan string</strong>. Tipe 1 melarangnya, sehingga bentuk kalimat tidak pernah lebih panjang dari hasil akhir dan pencarian penurunan pasti berakhir. Tipe 0 membolehkannya (misalnya <code>AE → ε</code>), jadi string bisa membesar, menyusut, lalu membesar lagi tanpa batas. Akibatnya tidak ada algoritma umum yang memastikan sebuah string bukan anggota bahasa.</p>
+    <p>Hubungan keempat tipe: Tipe 3 ⊂ Tipe 2 ⊂ Tipe 1 ⊂ Tipe 0, semuanya inklusi sejati (lihat diagram bersarang di 0.2). Ada bahasa decidable yang bukan CSL, jadi Tipe 1 lebih kecil dari seluruh kelas decidable, yang sendiri lebih kecil dari Tipe 0.</p>
+  </article>
+
+  <article class="qa">
+    <h3><span class="qn">1.3</span>Bagaimana aturan produksi bekerja?</h3>
+    <p>Mekanismenya sama dengan CSG: pilih substring yang cocok dengan ruas kiri, ganti dengan ruas kanan. Bedanya, hasil penggantian boleh lebih pendek. Contoh klasik: tata bahasa untuk <code>{ a<sup>2ⁿ</sup> | n ≥ 1 }</code>, yaitu a², a⁴, a⁸, dan seterusnya.</p>
+<pre>S  → ACaB      CB → DB      aD → Da      aE → Ea
+Ca → aaC       CB → E       AD → AC      AE → ε</pre>
+    <p>A dan B adalah penanda ujung kiri dan kanan. C berjalan ke kanan sambil menggandakan setiap a. Saat C menabrak B, ia punya dua pilihan: menjadi D (berjalan balik ke kiri untuk putaran penggandaan berikutnya) atau menjadi E (menghapus penanda lalu selesai). Contoh penurunan a⁴:</p>
+<pre>S ⇒ ACaB ⇒ AaaCB ⇒ AaaDB ⇒ AaDaB ⇒ ADaaB ⇒ ACaaB
+  ⇒ AaaCaB ⇒ AaaaaCB ⇒ AaaaaE ⇒ AaaaEa ⇒ AaaEaa
+  ⇒ AaEaaa ⇒ AEaaaa ⇒ aaaa</pre>
+    <p>Langkah terakhir <code>AE → ε</code> menghapus dua simbol sekaligus, sesuatu yang dilarang di Tipe 1. Bahasa ini sebenarnya juga CSL, tetapi tata bahasa di atas jelas bukan CSG karena aturan penghapusannya.</p>
+  </article>
+
+  <article class="qa">
+    <h3><span class="qn">1.4</span>Adakah mesin yang mengenali bahasa ini? Bagaimana cara kerjanya?</h3>
+    <p>Ada: <strong>mesin Turing</strong>. Tata bahasa Tipe-0 dan mesin Turing setara, artinya himpunan bahasa yang dihasilkan sama dengan himpunan bahasa yang diterima.</p>
+    <p><strong>Dari tata bahasa ke mesin.</strong> Diberi input w, mesin menyimpan w di satu jalur pita dan bentuk kalimat, yang dimulai dari S, di jalur lain. Lalu berulang:</p>
+    <ol>
+      <li>Pilih secara nondeterministik satu aturan α → β dan satu posisi tempat α muncul.</li>
+      <li>Ganti α dengan β, dan geser sisa isi pita bila panjangnya berbeda.</li>
+      <li>Bandingkan bentuk kalimat dengan w. Jika sama, terima.</li>
+    </ol>
+    <p>Pilihan nondeterministik dapat diganti penelusuran melebar (<em>breadth-first</em>) atas semua penurunan yang mungkin. Jika w ∈ L, penurunannya pasti ditemukan pada kedalaman tertentu, sehingga mesin menerima. Jika w ∉ L, penelusuran bisa berjalan selamanya. Karena itu mesinnya hanya <em>recognizer</em>, bukan <em>decider</em>.</p>
+    <p><strong>Dari mesin ke tata bahasa.</strong> Sebaliknya, konfigurasi sebuah mesin Turing (isi pita, posisi kepala, state) dapat ditulis sebagai string, dan setiap transisi menjadi aturan produksi yang menulis ulang string itu. Tata bahasa yang dihasilkan menurunkan w tepat ketika mesin menerima w.</p>
+  </article>
+</section>
+
+<!-- ======================= 2. TURING ======================= -->
+<section id="t2">
+  <p class="sec-label">Topik 2</p>
+  <h2>Turing Machine</h2>
+  <p class="sec-intro">Model komputasi yang menjadi definisi formal dari kata "algoritma".</p>
+
+  <article class="qa">
+    <h3><span class="qn">2.1</span>Apa itu mesin Turing, dan mengapa penting di dunia IT?</h3>
+    <p>Mesin Turing adalah model matematika komputasi yang dikemukakan Alan Turing pada 1936. Bentuknya sederhana: sebuah pita tak hingga berisi simbol, sebuah kepala baca-tulis, dan sejumlah state berhingga yang mengatur apa yang dilakukan kepala itu. Walau sederhana, ia mampu menghitung apa pun yang dapat dihitung sebuah komputer.</p>
+    <ul>
+      <li><strong>Definisi algoritma.</strong> Tesis Church–Turing menyatakan bahwa segala sesuatu yang dapat dihitung secara algoritmik dapat dihitung mesin Turing. Ini tesis, bukan teorema, karena "algoritma" sendiri didefinisikan lewat model ini.</li>
+      <li><strong>Mesin Turing universal.</strong> Satu mesin dapat membaca deskripsi mesin lain beserta inputnya lalu menyimulasikannya. Inilah gagasan program tersimpan, cikal bakal komputer modern, interpreter, dan mesin virtual.</li>
+      <li><strong>Batas komputasi.</strong> Dengan model ini dibuktikan bahwa ada masalah yang tidak bisa diselesaikan program apa pun, misalnya <em>halting problem</em>: tidak ada program yang bisa memutuskan, untuk semua program dan input, apakah program itu akan berhenti.</li>
+      <li><strong>Dasar teori kompleksitas.</strong> Waktu dan ruang diukur sebagai jumlah langkah dan jumlah sel pita yang dipakai mesin Turing (lihat Topik 3).</li>
+      <li><strong>Turing-complete.</strong> Bahasa pemrograman atau sistem disebut Turing-complete bila dapat menyimulasikan mesin Turing. Hampir semua bahasa pemrograman umum memenuhinya.</li>
+    </ul>
+  </article>
+
+  <article class="qa">
+    <h3><span class="qn">2.2</span>Bagaimana cara kerjanya?</h3>
+    <p>Mesin Turing dideskripsikan sebagai 7-tuple <code>(Q, Σ, Γ, δ, q₀, q_accept, q_reject)</code>:</p>
+    <dl>
+      <dt>Q</dt><dd>himpunan state berhingga</dd>
+      <dt>Σ dan Γ</dt><dd>alfabet input dan alfabet pita (Σ ⊂ Γ, dan simbol kosong _ ada di Γ tetapi tidak di Σ)</dd>
+      <dt>δ</dt><dd>fungsi transisi, δ(q, a) = (q′, b, D), dengan D ∈ {L, R}</dd>
+      <dt>q₀, q_accept, q_reject</dt><dd>state awal, state penerima, state penolak</dd>
+    </dl>
+    <p>Input ditulis di pita, sisanya kosong. Mesin mulai di q₀ dengan kepala di sel pertama, lalu berulang kali melakukan satu langkah:</p>
+    <ol>
+      <li>Baca simbol a di bawah kepala.</li>
+      <li>Cari δ(q, a) = (q′, b, D).</li>
+      <li>Tulis b menggantikan a.</li>
+      <li>Geser kepala satu sel ke arah D.</li>
+      <li>Pindah ke state q′.</li>
+    </ol>
+    <p>Mesin berhenti bila mencapai q_accept (terima) atau q_reject (tolak). Ada kemungkinan ketiga: mesin tidak pernah berhenti (<em>loop</em>). Variasi seperti pita ganda atau nondeterministik tidak menambah kemampuan, hanya mengubah kecepatan.</p>
+
+    <div class="demo">
+      <h4>Simulator mesin Turing</h4>
+      <p class="hint" id="tm-desc"></p>
+      <div class="controls">
+        <label class="field" for="tm-machine">Mesin
+          <select id="tm-machine">
+            <option value="inc">Penambah biner (+1)</option>
+            <option value="anbn">Pengenal aⁿbⁿ</option>
+          </select>
+        </label>
+        <label class="field" for="tm-input">Input <span id="tm-alpha"></span>
+          <input id="tm-input" class="mono" type="text" maxlength="14" autocomplete="off" autocapitalize="off" spellcheck="false" size="14">
+        </label>
+        <button type="button" class="btn" id="tm-load">Muat</button>
+      </div>
+      <div class="tape" id="tm-tape" aria-label="Pita mesin Turing"></div>
+      <div class="status" id="tm-status" aria-live="polite"></div>
+      <p class="last-move" id="tm-last"></p>
+      <div class="controls">
+        <button type="button" class="btn" id="tm-step">Langkah</button>
+        <button type="button" class="btn primary" id="tm-run">Jalankan</button>
+        <button type="button" class="btn" id="tm-reset">Atur ulang</button>
+        <label class="field" for="tm-speed">Kecepatan
+          <select id="tm-speed">
+            <option value="500">Lambat</option>
+            <option value="220" selected>Sedang</option>
+            <option value="60">Cepat</option>
+          </select>
+        </label>
+      </div>
+      <details class="delta">
+        <summary>Tabel transisi δ (format: state baru, simbol tulis, arah)</summary>
+        <div id="tm-delta"></div>
+      </details>
+    </div>
+  </article>
+
+  <article class="qa">
+    <h3><span class="qn">2.3</span>Apa beda decidable dan recognizable (recursively enumerable)?</h3>
+    <p>Keduanya menjawab pertanyaan "apakah w anggota bahasa L?", tetapi berbeda jaminan bila jawabannya <em>tidak</em>.</p>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th></th><th>Decidable (recursive)</th><th>Recognizable (RE)</th></tr></thead>
+        <tbody>
+          <tr><th>Mesin</th><td>Decider: berhenti pada semua input</td><td>Recognizer: berhenti hanya bila input diterima</td></tr>
+          <tr><th>Jika w ∈ L</th><td>Menerima</td><td>Menerima</td></tr>
+          <tr><th>Jika w ∉ L</th><td>Menolak</td><td>Menolak <em>atau loop selamanya</em></td></tr>
+          <tr><th>Contoh</th><td>aⁿbⁿcⁿ, bilangan prima, semua CSL</td><td>A<sub>TM</sub> dan HALT: apakah mesin M menerima atau berhenti pada input w</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Jadi keluaran mesin Turing ada tiga: terima, tolak, atau tidak berhenti. Decider tidak punya kemungkinan ketiga. Recognizer bisa mengalaminya, dan kita tidak bisa membedakan "masih menghitung" dari "tidak akan pernah selesai".</p>
+    <ul>
+      <li>Setiap bahasa decidable juga recognizable, tetapi tidak sebaliknya.</li>
+      <li>L decidable <strong>jika dan hanya jika</strong> L dan komplemennya sama-sama recognizable. Buktinya: jalankan kedua recognizer bergantian. Salah satunya pasti menerima.</li>
+      <li>A<sub>TM</sub> recognizable tetapi tidak decidable, sehingga komplemennya tidak recognizable sama sekali.</li>
+    </ul>
+    <div class="nest" role="img" aria-label="Decidable berada di dalam recognizable, di dalam semua bahasa">
+      <div class="lvl"><div class="lbl"><b>Semua bahasa</b><span>termasuk komplemen A<sub>TM</sub>, bukan RE</span></div>
+        <div class="lvl"><div class="lbl"><b>Recognizable (RE)</b><span>termasuk A<sub>TM</sub>, HALT</span></div>
+          <div class="lvl"><div class="lbl"><b>Decidable</b><span>mesin selalu berhenti</span></div></div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="qa">
+    <h3><span class="qn">2.4</span>Apa itu Turing Test?</h3>
+    <p>Turing Test (<em>imitation game</em>) diusulkan Alan Turing pada 1950 dalam makalah "Computing Machinery and Intelligence". Tujuannya mengganti pertanyaan "bisakah mesin berpikir?", yang sulit didefinisikan, dengan uji yang dapat diamati.</p>
+    <p>Penguji manusia berbincang lewat teks dengan dua pihak yang tidak terlihat: seorang manusia dan sebuah mesin. Jika setelah percakapan penguji tidak dapat membedakan mana yang mesin, mesin itu dianggap menunjukkan perilaku cerdas setara manusia.</p>
+    <ul>
+      <li>Turing Test <strong>bukan</strong> mesin Turing. Yang pertama uji kecerdasan, yang kedua model komputasi.</li>
+      <li>Kritik yang paling dikenal adalah <em>Chinese Room</em> dari John Searle (1980): meniru percakapan belum tentu berarti memahami.</li>
+      <li>Uji ini mengukur kemiripan perilaku, bukan kesadaran atau pemahaman, dan hasilnya bergantung pada kejelian dan lamanya penguji bertanya.</li>
+    </ul>
+  </article>
+</section>
+
+<!-- ======================= 3. COMPLEXITY ======================= -->
+<section id="t3">
+  <p class="sec-label">Topik 3</p>
+  <h2>Computational Complexity</h2>
+  <p class="sec-intro">Dari "bisakah dihitung?" ke "seberapa mahal menghitungnya?".</p>
+
+  <article class="qa">
+    <h3><span class="qn">3.1</span>Apa itu kompleksitas komputasi?</h3>
+    <p>Teori kompleksitas komputasi mempelajari <strong>sumber daya</strong> yang dibutuhkan untuk menyelesaikan suatu masalah, terutama <strong>waktu</strong> (jumlah langkah) dan <strong>ruang</strong> (jumlah memori), sebagai fungsi dari ukuran input n. Teori komputabilitas bertanya apakah sebuah masalah bisa diselesaikan. Teori kompleksitas bertanya <em>seberapa efisien</em> masalah itu bisa diselesaikan, lalu mengelompokkan masalah ke dalam kelas-kelas berdasarkan kesulitannya.</p>
+  </article>
+
+  <article class="qa">
+    <h3><span class="qn">3.2</span>Bagaimana cara mengukurnya?</h3>
+    <ul>
+      <li><strong>Ukuran input n</strong>: panjang string, jumlah elemen, jumlah simpul graf, atau banyaknya bit.</li>
+      <li><strong>Waktu T(n)</strong>: jumlah langkah terbanyak yang dibutuhkan mesin Turing pada semua input berukuran n (kasus terburuk). <strong>Ruang S(n)</strong>: jumlah sel pita terbanyak yang dipakai.</li>
+      <li><strong>Notasi asimtotik</strong>: O(f(n)) batas atas, Ω(f(n)) batas bawah, Θ(f(n)) keduanya. Konstanta dan suku kecil diabaikan, sehingga 3n² + 5n + 2 ditulis O(n²).</li>
+      <li><strong>Kelas</strong>: DTIME(f(n)) dan NTIME(f(n)) untuk waktu deterministik dan nondeterministik, DSPACE dan NSPACE untuk ruang.</li>
+    </ul>
+    <p>Contoh: pencarian linear O(n), pencarian biner O(log n), pengurutan gabung O(n log n), semua pasangan dalam n elemen O(n²), semua himpunan bagian O(2ⁿ), semua permutasi O(n!). Simulator berikut menunjukkan mengapa perbedaan di antara kelas-kelas ini menentukan apakah sebuah algoritma layak dipakai.</p>
+
+    <div class="demo">
+      <h4>Seberapa cepat biayanya membengkak</h4>
+      <p class="hint">Anggap komputer mengerjakan 10⁹ operasi per detik. Geser n untuk melihat jumlah operasi dan lama waktunya.</p>
+      <div class="slider-row">
+        <label for="cx-n">Ukuran input n</label>
+        <input id="cx-n" type="range" min="1" max="100" value="20">
+        <output id="cx-nval" for="cx-n">20</output>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>f(n)</th><th>Operasi</th><th>Waktu</th><th>Skala (log)</th></tr></thead>
+          <tbody id="cx-body"></tbody>
+        </table>
+      </div>
+      <p class="cx-note">Panjang batang adalah log₁₀ dari jumlah operasi, penuh pada 10⁴⁰. Batang oranye menandai pertumbuhan eksponensial dan faktorial.</p>
+    </div>
+  </article>
+
+  <article class="qa">
+    <h3><span class="qn">3.3</span>Apa kaitannya dengan Bahasa Formal dan Automata?</h3>
+    <ul>
+      <li><strong>Mesin Turing adalah ukurannya.</strong> Kompleksitas waktu dan ruang didefinisikan lewat langkah dan sel pita mesin Turing, model yang dipelajari dalam mata kuliah ini.</li>
+      <li><strong>Bahasa adalah masalahnya.</strong> Masalah keputusan (jawaban ya atau tidak) dipandang sebagai bahasa: himpunan semua input yang jawabannya "ya". Mengenali bahasa berarti menyelesaikan masalah.</li>
+      <li><strong>Hierarki Chomsky punya harga masing-masing.</strong> Semakin kuat mesinnya, semakin mahal mengenali bahasanya.</li>
+    </ul>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Tipe</th><th>Mesin</th><th>Biaya menguji keanggotaan string w</th></tr></thead>
+        <tbody>
+          <tr><th>3 · Regular</th><td>DFA</td><td>O(n) waktu, ruang konstan</td></tr>
+          <tr><th>2 · Context free</th><td>PDA</td><td>O(n³) dengan algoritma CYK, jadi masuk P. Beberapa subkelas (deterministik) cukup O(n).</td></tr>
+          <tr><th>1 · Context sensitive</th><td>LBA</td><td>Ruang linear nondeterministik, CSL = NSPACE(n). Untuk tata bahasa umum, masalahnya PSPACE-complete.</td></tr>
+          <tr><th>0 · Unrestricted</th><td>Mesin Turing</td><td>Tidak decidable, jadi tidak ada batas waktu yang menjamin</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Nondeterminisme juga muncul di kedua bidang. Mengubah NFA menjadi DFA bisa membuat jumlah state naik secara eksponensial, dan pertanyaan apakah nondeterminisme membantu secara polinomial pada mesin Turing adalah inti pertanyaan P versus NP.</p>
+  </article>
+
+  <article class="qa">
+    <h3><span class="qn">3.4</span>Kelas masalah P, NP, NP-Hard, dan NP-Complete</h3>
+    <dl>
+      <dt>P</dt>
+      <dd>Masalah keputusan yang dapat <em>diselesaikan</em> mesin Turing deterministik dalam waktu polinomial, P = ∪ DTIME(nᵏ). Dianggap kelas masalah yang "dapat diselesaikan secara efisien". Contoh: pengurutan, lintasan terpendek, pohon rentang minimum, uji bilangan prima (AKS, 2002).</dd>
+      <dt>NP</dt>
+      <dd>Masalah yang jawaban "ya"-nya dapat <em>diverifikasi</em> dalam waktu polinomial bila diberi bukti (sertifikat). Setara dengan dapat diselesaikan mesin Turing nondeterministik dalam waktu polinomial. Contoh: SAT (sertifikatnya satu penugasan nilai variabel), siklus Hamilton, subset sum. Jelas P ⊆ NP.</dd>
+      <dt>NP-Hard</dt>
+      <dd>Masalah L yang <em>setidaknya sesulit</em> semua masalah di NP: setiap masalah di NP dapat direduksi ke L dalam waktu polinomial. L sendiri tidak harus berada di NP, bahkan boleh tidak decidable. Contoh: versi optimasi Traveling Salesman, dan halting problem.</dd>
+      <dt>NP-Complete</dt>
+      <dd>Masalah yang <strong>di NP sekaligus NP-Hard</strong>. Merekalah masalah tersulit di dalam NP. Contoh: SAT (Cook–Levin, 1971), 3-SAT, Clique, Vertex Cover, Siklus Hamilton, versi keputusan Traveling Salesman. Jika satu saja masalah NP-Complete terbukti masuk P, maka P = NP.</dd>
+    </dl>
+
+    <div class="venn">
+      <svg viewBox="0 0 640 300" role="img" aria-label="Diagram Venn kelas kompleksitas, dengan asumsi P tidak sama dengan NP: P di dalam NP, NP-Complete di irisan NP dan NP-Hard">
+        <ellipse cx="230" cy="150" rx="190" ry="120" style="fill: color-mix(in srgb, var(--accent) 14%, var(--surface)); stroke: var(--accent)" stroke-width="2"/>
+        <ellipse cx="410" cy="150" rx="190" ry="120" style="fill: color-mix(in srgb, var(--hot) 12%, transparent); stroke: var(--hot)" stroke-width="2"/>
+        <ellipse cx="135" cy="150" rx="68" ry="56" style="fill: var(--surface); stroke: var(--accent)" stroke-width="2"/>
+        <text x="135" y="155" text-anchor="middle" font-size="18" font-weight="600">P</text>
+        <text x="215" y="52" text-anchor="middle" font-size="16" font-weight="600">NP</text>
+        <text x="320" y="145" text-anchor="middle" font-size="15" font-weight="600">NP-Complete</text>
+        <text x="320" y="165" text-anchor="middle" class="sub">SAT, Clique</text>
+        <text x="520" y="145" text-anchor="middle" font-size="16" font-weight="600">NP-Hard</text>
+        <text x="520" y="165" text-anchor="middle" class="sub">Halting problem</text>
+      </svg>
+    </div>
+    <p class="nest-cap">Gambar ini berlaku bila P ≠ NP. Jika ternyata P = NP, maka P, NP, dan NP-Complete menjadi satu kelas yang sama.</p>
+
+    <div class="box">
+      <p class="box-title">Cara membuktikan sebuah masalah NP-Complete</p>
+      <ul>
+        <li>Tunjukkan bahwa masalah itu berada di NP, yaitu jawabannya bisa diverifikasi cepat.</li>
+        <li>Pilih satu masalah NP-Complete yang sudah diketahui, lalu buat reduksi polinomial dari masalah itu ke masalah baru.</li>
+      </ul>
+    </div>
+    <p><strong>P versus NP</strong> adalah pertanyaan terbuka: apakah setiap masalah yang jawabannya dapat diverifikasi cepat juga dapat dipecahkan cepat? Sebagian besar ahli percaya P ≠ NP, tetapi belum ada yang membuktikannya. Masalah ini termasuk tujuh Millennium Prize Problems dari Clay Mathematics Institute. Dalam praktik, menghadapi masalah NP-Complete biasanya berarti memakai algoritma aproksimasi, heuristik, atau memanfaatkan input yang berukuran kecil.</p>
+  </article>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>Referensi</h2>
+    <ul>
+      <li>M. Sipser, <em>Introduction to the Theory of Computation</em>.</li>
+      <li>J. Hopcroft, R. Motwani, J. Ullman, <em>Introduction to Automata Theory, Languages, and Computation</em>.</li>
+      <li>A. Turing, "On Computable Numbers" (1936) dan "Computing Machinery and Intelligence" (1950).</li>
+      <li>S. Cook, "The Complexity of Theorem-Proving Procedures" (1971).</li>
+      <li>S.-Y. Kuroda (1964) untuk kesetaraan LBA dan CSL; N. Immerman dan R. Szelepcsényi (1987) untuk ketertutupan CSL terhadap komplemen.</li>
+    </ul>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
