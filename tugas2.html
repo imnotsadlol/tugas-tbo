@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Automata dalam Praktik</title>
+<meta name="claude:search" content="Halaman belajar berbahasa Indonesia tentang cara teori bahasa formal dan automata dipakai di compiler, regex, format data, game, keamanan, dan sistem nyata. Berisi peta pemanfaatan, studi kasus compiler, dan kalkulator mini interaktif yang menampilkan token, pohon parse, dan eksekusi mesin stack. Tampilan terang atau gelap, seperti catatan kuliah.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Pemanfaatan teori bahasa formal dan automata di compiler, regex, dan sistem nyata, dengan mini kompiler interaktif.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="tugas2.css">
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <p class="byline">Nama: <b>Andi Muhammad Emir Ali M.</b><br>NIM: <b>D121251015</b></p>
+    <p class="back" data-site-only><a href="index.html">← Tugas 1: CSG sampai kompleksitas</a></p>
+    <h1>Automata dalam Praktik</h1>
+    <p class="lede">Teori bahasa formal dan automata dipakai di compiler, regex, format data, game, dan sistem nyata. Studi kasus mini kompiler di bawah bisa dijalankan langsung.</p>
+    <div class="strip" aria-hidden="true">
+      <span>3</span><span>+</span><span>4</span><span>*</span><span>(</span><span>2</span><span>)</span><span class="blank">_</span>
+    </div>
+  </div>
+</header>
+
+<nav class="topnav" aria-label="Daftar bagian">
+  <div class="wrap">
+    <ul>
+      <li><a href="#t2">2 · Pemanfaatan</a></li>
+      <li><a href="#peta">Peta</a></li>
+      <li><a href="#kasus">Studi kasus</a></li>
+      <li><a href="#alat">Memilih alat</a></li>
+    </ul>
+    <button type="button" class="theme-btn" id="theme-btn">Mode gelap</button>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ======================= 2. PEMANFAATAN ======================= -->
+<section id="t2">
+  <p class="sec-label">Topik 2</p>
+  <h2>Pemanfaatan pengetahuan Teori Bahasa Formal dan Automata</h2>
+  <p class="sec-intro">Teori ini dipakai setiap kali sebuah program membaca teks yang punya aturan: kode sumber, data, perintah, atau pola.</p>
+
+  <div class="box">
+    <p class="box-title">Ringkasan: konsep dan kegunaannya</p>
+    <ul>
+      <li><strong>Regular expression, DFA, NFA</strong> untuk mengenali pola datar: token, format input, pencarian teks.</li>
+      <li><strong>CFG dan PDA (stack)</strong> untuk struktur bersarang: sintaks bahasa pemrograman, JSON, XML, HTML, kalimat.</li>
+      <li><strong>Finite state machine</strong> untuk perilaku bertahap: protokol, perangkat, game, alur layar.</li>
+      <li><strong>Mesin Turing dan kompleksitas</strong> untuk mengetahui batas: apa yang tidak mungkin dihitung, dan apa yang terlalu mahal.</li>
+    </ul>
+  </div>
+
+  <article class="qa" id="peta">
+    <h3><span class="qn">2.1</span>Peta pemanfaatan</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Bidang</th><th>Konsep yang dipakai</th><th>Contoh nyata</th></tr></thead>
+        <tbody>
+          <tr><th>Compiler dan interpreter</th><td>Regex dan DFA untuk lexer. CFG dan PDA (LL, LR) untuk parser.</td><td>flex, bison, ANTLR, tree-sitter (penyorotan sintaks di editor)</td></tr>
+          <tr><th>Pencarian dan validasi teks</th><td>Regular expression, NFA, DFA</td><td>grep, validasi formulir (nomor telepon, format tanggal), find and replace di editor</td></tr>
+          <tr><th>Format data</th><td>CFG untuk struktur bersarang</td><td>Parser JSON, XML, HTML, YAML</td></tr>
+          <tr><th>Protokol dan perangkat</th><td>Finite state machine</td><td>State machine TCP, lampu lalu lintas, mesin penjual otomatis, ATM, kontrol pintu</td></tr>
+          <tr><th>Game dan antarmuka</th><td>FSM dan state machine hierarkis</td><td>Perilaku NPC (patroli, kejar, serang), alur layar aplikasi, dialog bercabang</td></tr>
+          <tr><th>Bahasa alami dan asisten suara</th><td>CFG, CFG probabilistik, grammar intent</td><td>Parsing struktur kalimat, grammar perintah suara</td></tr>
+          <tr><th>Keamanan</th><td>Automata sebagai filter, analisis regex</td><td>Validasi input, firewall aplikasi web, deteksi regex rawan ReDoS</td></tr>
+          <tr><th>Verifikasi sistem</th><td>Automata atas string tak hingga (Büchi), model checking</td><td>Memeriksa protokol dan rangkaian digital tidak pernah masuk keadaan terlarang</td></tr>
+          <tr><th>Bioinformatika</th><td>CFG untuk struktur bersarang</td><td>Pemodelan struktur sekunder RNA (pasangan basa bersarang seperti kurung)</td></tr>
+          <tr><th>Domain-specific language</th><td>Merancang grammar sendiri</td><td>SQL, file konfigurasi, bahasa templat, format perintah sebuah aplikasi</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </article>
+
+  <article class="qa" id="kasus">
+    <h3><span class="qn">2.2</span>Studi kasus: kompilasi sebuah ekspresi</h3>
+    <p>Alur kerja compiler sederhana langsung memakai tiga konsep dari mata kuliah ini:</p>
+    <ol>
+      <li><strong>Lexer</strong> memecah teks menjadi token. Pola token adalah bahasa regular, sehingga lexer pada dasarnya DFA.</li>
+      <li><strong>Parser</strong> memeriksa urutan token terhadap grammar dan membangun pohon parse. Grammar-nya bebas-konteks, dan parser bekerja seperti PDA.</li>
+      <li><strong>Eksekusi</strong> menghitung hasil dari pohon. Di sini dipakai mesin stack, memori yang sama dengan yang dipakai PDA.</li>
+    </ol>
+    <p>Grammar yang dipakai simulator di bawah:</p>
+<pre>E → E + T | E - T | T
+T → T * F | T / F | F
+F → ( E ) | NUM</pre>
+    <p>Pola token NUM adalah bahasa regular <code>[0-9]+(\.[0-9]+)?</code>. DFA-nya kecil:</p>
+    <div class="table-wrap">
+      <table style="min-width: 0">
+        <thead><tr><th>state</th><th>digit</th><th>titik</th><th>keterangan</th></tr></thead>
+        <tbody>
+          <tr><th class="mono">s0</th><td class="mono">s1</td><td>·</td><td>awal</td></tr>
+          <tr><th class="mono">s1</th><td class="mono">s1</td><td class="mono">s2</td><td>akhir (bilangan bulat)</td></tr>
+          <tr><th class="mono">s2</th><td class="mono">s3</td><td>·</td><td>harus ada digit setelah titik</td></tr>
+          <tr><th class="mono">s3</th><td class="mono">s3</td><td>·</td><td>akhir (bilangan desimal)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Dengan grammar ini, prioritas operator dan urutan penghitungan mengikuti struktur pohon. Coba ekspresi yang salah untuk melihat bagaimana lexer dan parser menolaknya dengan pesan yang menunjuk posisinya.</p>
+
+    <div class="demo">
+      <h4>Mini kompiler kalkulator</h4>
+      <p class="hint">Ketik ekspresi dengan angka, + − × ÷ (tulis * dan /), dan kurung. Hasil tiap tahap diperbarui langsung.</p>
+      <div class="chips" id="cc-ex"></div>
+      <label class="sr-only" for="cc-src">Ekspresi</label>
+      <input id="cc-src" class="src-field" type="text" value="3 + 4 * (2 - 1)" maxlength="60" autocomplete="off" spellcheck="false">
+      <div class="err-box" id="cc-err" hidden></div>
+      <div class="stage">
+        <p class="stage-title">Tahap 1 · Lexer (bahasa regular, DFA)</p>
+        <div class="toks" id="cc-tokens"></div>
+      </div>
+      <div class="stage">
+        <p class="stage-title">Tahap 2 · Parser (bahasa bebas-konteks, pohon parse)</p>
+        <div id="cc-tree"></div>
+      </div>
+      <div class="stage">
+        <p class="stage-title">Tahap 3 · Eksekusi (mesin stack)</p>
+        <div id="cc-code"></div>
+        <div class="result-row" id="cc-result"></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="qa" id="alat">
+    <h3><span class="qn">2.3</span>Memilih alat yang tepat dari teori ini</h3>
+    <ul>
+      <li><strong>Pola datar cukup regex.</strong> Format tanggal, nomor telepon, atau pengenal variabel adalah bahasa regular. Regex adalah alat yang tepat.</li>
+      <li><strong>Struktur bersarang butuh parser.</strong> Regex tidak bisa memeriksa kurung seimbang atau HTML bersarang dengan benar, karena itu bahasa bebas-konteks. Gunakan parser JSON atau HTML yang sudah ada, atau tulis dari grammar.</li>
+      <li><strong>Ketahui mesin di balik regex.</strong> Engine berbasis backtracking (banyak ditemukan di bahasa pemrograman populer) dapat membutuhkan waktu eksponensial pada pola seperti <code>(a+)+$</code> untuk input <code>aaaaaaaaaaaaaaaaaaaaaaaa!</code>. Ini dasar serangan ReDoS. Engine yang mensimulasikan NFA atau memakai DFA (misalnya RE2) menjamin waktu linear terhadap panjang input. Di sinilah teori automata bertemu teori kompleksitas dari tugas pertama.</li>
+      <li><strong>Pakai state machine untuk perilaku bertahap.</strong> Bila sistem punya sejumlah keadaan berhingga dan aturan perpindahan yang jelas (alur pembayaran, perilaku NPC, protokol), menuliskannya eksplisit sebagai FSM membuat semua kemungkinan transisi bisa diperiksa satu per satu.</li>
+      <li><strong>Kenali batasnya.</strong> Bila sebuah bahasa ternyata butuh mencocokkan tiga hal sekaligus (seperti aⁿbⁿcⁿ), CFG tidak cukup. Dalam praktik, pemeriksaan semacam itu dipindahkan ke tahap analisis semantik di luar parser, misalnya memeriksa bahwa variabel sudah dideklarasikan sebelum dipakai.</li>
+    </ul>
+  </article>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <h2>Referensi</h2>
+    <ul>
+      <li>M. Sipser, <em>Introduction to the Theory of Computation</em>, bab tentang bahasa bebas-konteks dan pushdown automata.</li>
+      <li>J. Hopcroft, R. Motwani, J. Ullman, <em>Introduction to Automata Theory, Languages, and Computation</em>.</li>
+      <li>A. Aho, M. Lam, R. Sethi, J. Ullman, <em>Compilers: Principles, Techniques, and Tools</em>, untuk lexer dan parser.</li>
+      <li>R. Cox, "Regular Expression Matching Can Be Simple And Fast" (2007), untuk perbandingan engine backtracking dan automata.</li>
+    </ul>
+  </div>
+</footer>
+
+<script src="tugas2.js"></script>
+</body>
+</html>
